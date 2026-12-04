@@ -27,12 +27,33 @@ Downloads:
 
 ## Using it offline
 
-Download this repository (green **Code** button, then **Download ZIP**), unzip it and open `index.html`.
-Keep the `deck_builder_decks` folder next to `index.html`.
+Download this repository (green **Code** button, then **Download ZIP**) and unzip it. Browsers don't let a page
+opened by double-click fetch files, so either:
+
+- open `index.html`, click **Choose a deck folder** and pick the `deck_builder_decks` folder: all five decks appear; or
+- run a small local web server in the unzipped folder (for example `python -m http.server`) and open
+  http://localhost:8000/, which then works exactly like the website.
+
+## The built-in decks as ordinary pictures
+
+Each built-in deck is a folder in `deck_builder_decks/` (`Default`, `Porcelain`, `Neon`, `Steampunk`, `Antique`),
+laid out exactly like "your own deck" below, so you can copy one, change a picture and drop it back on the page.
+They are the deck's *ingredients* (courts, ace, jokers, pips, corner letters, face, back), not the 54 finished cards;
+for finished cards use a download.
+
+- Full-card pictures are WebP, 1100 x 1500 px: courts, ace and jokers are lossless (exact see-through edges);
+  `face` and `back` are textures at quality 94. Pips and letters are PNG.
+- `deck.json` lists every file in the folder, so a program can fetch the lot without guessing names:
+
+```json
+{ "format": "deck-ingredients", "format_version": "0.1 (draft)", "name": "Neon",
+  "files": ["AS.webp", "JC.webp", "...", "back.webp", "face.webp", "letters/A red.png", "...", "pips/Hearts.png", "picks.json"] }
+```
 
 ## Making your own deck
 
-Put your pictures in one folder, named like this, then drop the folder on the page.
+Put your pictures in one folder, named like this, then drop the folder on the page. PNG, WebP or JPEG all work
+(`KH.webp` is read as the king of hearts just like `KH.png`).
 Only the four pips are needed; everything else is optional and the page fills in what is missing.
 
 ```

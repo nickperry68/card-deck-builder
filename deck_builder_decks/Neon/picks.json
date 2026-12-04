@@ -1,0 +1,202 @@
+{
+ "about": "One-Eyed Jacks neon deck. [job, frame]; job = red number on the contact sheet, frame = 1 to 4 left to right. Black card only. \"background\": \"black\" means nothing is cut out: black becomes transparent in proportion to brightness, so the glow is kept. Courts keep their own colours. Hearts and Diamonds are re-hued red and yellow, Spades and Clubs blue; each letter is made in both colours from one pick ('X red', 'X navy' = blue). Pips fill pip_fill of their 400 box and letters letter_fill of their 400 height, leaving room for the glow.",
+ "background": "black",
+ "pip_fill": 0.725,
+ "letter_fill": 0.7,
+ "cards_folder": "One-Eyed Jacks neon",
+ "pips_folder": "One-Eyed Jacks neon/One-Eyed Jacks neon pips",
+ "numbers_folder": "One-Eyed Jacks neon/One-Eyed Jacks neon Numbers and jokers",
+ "cards": {
+  "JC": [
+   33,
+   2
+  ],
+  "JD": [
+   34,
+   1
+  ],
+  "JH": [
+   30,
+   1
+  ],
+  "JS": [
+   35,
+   1
+  ],
+  "KC": [
+   17,
+   3
+  ],
+  "KD": [
+   18,
+   2
+  ],
+  "KH": [
+   19,
+   1
+  ],
+  "KS": [
+   20,
+   4
+  ],
+  "QC": [
+   23,
+   2
+  ],
+  "QD": [
+   24,
+   4
+  ],
+  "QH": [
+   21,
+   3
+  ],
+  "QS": [
+   22,
+   3
+  ],
+  "AS": [
+   32,
+   1
+  ],
+  "JOKER-R": [
+   25,
+   4
+  ],
+  "JOKER-B": [
+   29,
+   2
+  ]
+ },
+ "pips": {
+  "Hearts": [
+   7,
+   3
+  ],
+  "Diamonds": [
+   2,
+   3
+  ],
+  "Spades": [
+   3,
+   1
+  ],
+  "Clubs": [
+   4,
+   1
+  ]
+ },
+ "letters": {
+  "A": [
+   17,
+   1
+  ],
+  "K": [
+   15,
+   1
+  ],
+  "Q": [
+   5,
+   1
+  ],
+  "J": [
+   24,
+   2
+  ],
+  "W": [
+   18,
+   1
+  ],
+  "V": [
+   19,
+   1
+  ],
+  "U": [
+   20,
+   1
+  ],
+  "O": [
+   21,
+   1
+  ],
+  "D": [
+   22,
+   1
+  ],
+  "B": [
+   23,
+   1
+  ],
+  "2": [
+   1,
+   1,
+   "numbers_folder"
+  ],
+  "3": [
+   14,
+   1,
+   "numbers_folder"
+  ],
+  "4": [
+   13,
+   1,
+   "numbers_folder"
+  ],
+  "5": [
+   12,
+   1,
+   "numbers_folder"
+  ],
+  "6": [
+   11,
+   1,
+   "numbers_folder"
+  ],
+  "7": [
+   10,
+   1,
+   "numbers_folder"
+  ],
+  "8": [
+   9,
+   1,
+   "numbers_folder"
+  ],
+  "9": [
+   8,
+   1,
+   "numbers_folder"
+  ],
+  "10": [
+   7,
+   1,
+   "numbers_folder"
+  ],
+  "star": [
+   2,
+   1,
+   "numbers_folder"
+  ],
+  "JOKER down": [
+   17,
+   1,
+   "numbers_folder"
+  ],
+  "JOKER across": [
+   18,
+   1,
+   "numbers_folder"
+  ]
+ },
+ "face": [
+  "One-Eyed Jacks neon/Neon/Face Textures",
+  1,
+  2
+ ],
+ "back": [
+  "One-Eyed Jacks neon/Neon/Card Back",
+  3,
+  4
+ ],
+ "joker_word_scale": 57
+}

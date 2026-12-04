@@ -1,0 +1,280 @@
+{
+ "about": "Antique deck (badly damaged antique print). [job, frame]; job = red number on the contact sheet, frame = 1 to 4 left to right. Courts, ace and jokers are NOT cut out: white paper is turned into transparency (like a Multiply layer) so the stains and cracks round each figure are kept and print onto the card face. Pips, letters and numerals are ordinary cut-outs from frames with a clean white background; this look has its own red and black sets, so no colour is made by script.",
+ "background": "paper",
+ "cards_folder": "Badly damaged antique",
+ "pips_folder": "Badly damaged antique/Badly damaged antique pips",
+ "numbers_folder": "Badly damaged antique/Badly damaged antique Numbers and jokers",
+ "cards": {
+  "JC": [
+   17,
+   4
+  ],
+  "JD": [
+   18,
+   4
+  ],
+  "JH": [
+   3,
+   4
+  ],
+  "JS": [
+   19,
+   1
+  ],
+  "KC": [
+   5,
+   2
+  ],
+  "KD": [
+   6,
+   2
+  ],
+  "KH": [
+   7,
+   2
+  ],
+  "KS": [
+   8,
+   1
+  ],
+  "QC": [
+   9,
+   2
+  ],
+  "QD": [
+   10,
+   1
+  ],
+  "QH": [
+   11,
+   2
+  ],
+  "QS": [
+   12,
+   2
+  ],
+  "AS": [
+   13,
+   1
+  ],
+  "JOKER-R": [
+   14,
+   2
+  ],
+  "JOKER-B": [
+   15,
+   2
+  ]
+ },
+ "pips": {
+  "Hearts": [
+   11,
+   3
+  ],
+  "Diamonds": [
+   15,
+   4
+  ],
+  "Spades": [
+   18,
+   4
+  ],
+  "Clubs": [
+   7,
+   1
+  ]
+ },
+ "letters": {
+  "A red": [
+   21,
+   1
+  ],
+  "K red": [
+   19,
+   4
+  ],
+  "Q red": [
+   8,
+   4
+  ],
+  "J red": [
+   28,
+   4
+  ],
+  "W red": [
+   22,
+   1
+  ],
+  "V red": [
+   23,
+   1
+  ],
+  "U red": [
+   24,
+   1
+  ],
+  "O red": [
+   25,
+   4
+  ],
+  "D red": [
+   26,
+   1
+  ],
+  "B red": [
+   27,
+   1
+  ],
+  "A navy": [
+   20,
+   1
+  ],
+  "K navy": [
+   36,
+   1
+  ],
+  "Q navy": [
+   35,
+   4
+  ],
+  "J navy": [
+   37,
+   1
+  ],
+  "W navy": [
+   29,
+   1
+  ],
+  "V navy": [
+   30,
+   4
+  ],
+  "U navy": [
+   31,
+   1
+  ],
+  "O navy": [
+   32,
+   1
+  ],
+  "D navy": [
+   33,
+   4
+  ],
+  "B navy": [
+   34,
+   1
+  ],
+  "2 red": [
+   38,
+   4,
+   "numbers_folder"
+  ],
+  "3 red": [
+   37,
+   2,
+   "numbers_folder"
+  ],
+  "4 red": [
+   29,
+   1,
+   "numbers_folder"
+  ],
+  "5 red": [
+   35,
+   4,
+   "numbers_folder"
+  ],
+  "6 red": [
+   13,
+   3,
+   "numbers_folder"
+  ],
+  "7 red": [
+   33,
+   1,
+   "numbers_folder"
+  ],
+  "8 red": [
+   32,
+   3,
+   "numbers_folder"
+  ],
+  "9 red": [
+   31,
+   2,
+   "numbers_folder"
+  ],
+  "10 red": [
+   12,
+   2,
+   "numbers_folder"
+  ],
+  "star red": [
+   39,
+   1,
+   "numbers_folder"
+  ],
+  "2 navy": [
+   20,
+   4,
+   "numbers_folder"
+  ],
+  "3 navy": [
+   21,
+   4,
+   "numbers_folder"
+  ],
+  "4 navy": [
+   22,
+   3,
+   "numbers_folder"
+  ],
+  "5 navy": [
+   23,
+   1,
+   "numbers_folder"
+  ],
+  "6 navy": [
+   8,
+   4,
+   "numbers_folder"
+  ],
+  "7 navy": [
+   25,
+   1,
+   "numbers_folder"
+  ],
+  "8 navy": [
+   27,
+   1,
+   "numbers_folder"
+  ],
+  "9 navy": [
+   26,
+   4,
+   "numbers_folder"
+  ],
+  "10 navy": [
+   11,
+   1,
+   "numbers_folder"
+  ],
+  "star navy": [
+   19,
+   2,
+   "numbers_folder"
+  ]
+ },
+ "face": [
+  "Badly damaged antique/Damaged antique/Face Textures",
+  10,
+  3
+ ],
+ "back": [
+  "Badly damaged antique/Damaged antique/Card Back",
+  3,
+  2
+ ],
+ "white": 215
+}

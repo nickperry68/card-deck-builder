@@ -1,0 +1,237 @@
+{
+ "about": "Porcelain deck (2 Dec 2026). Courts, ace and jokers: build_restyled_deck.py <this file> courts force. Pips and corner characters: build_doubled_look.py <this file> (the pictures hold two characters each; see \"doubles\"). [job, frame]; job = red number on the contact sheet in that folder, frame = 1 to 4 left to right. White card, no face or back picture yet, JOKER word in the font.",
+ "cards_folder": "porcelain/Royals",
+ "pips_folder": "porcelain/Numbers Letters Symbols",
+ "doubles_folder": "porcelain/Numbers Letters Symbols",
+ "doubles_other_folder": "porcelain/Numbers Letters Symbols/Other",
+ "cards": {
+  "AS": [
+   1,
+   2
+  ],
+  "JOKER-B": [
+   3,
+   4
+  ],
+  "JOKER-R": [
+   4,
+   3
+  ],
+  "JC": [
+   5,
+   4
+  ],
+  "JD": [
+   6,
+   3
+  ],
+  "JH": [
+   7,
+   3
+  ],
+  "JS": [
+   8,
+   4
+  ],
+  "QD": [
+   9,
+   3
+  ],
+  "QH": [
+   10,
+   1
+  ],
+  "QS": [
+   11,
+   3
+  ],
+  "KC": [
+   12,
+   1
+  ],
+  "KD": [
+   13,
+   3
+  ],
+  "KS": [
+   14,
+   4
+  ],
+  "KH": [
+   15,
+   4
+  ],
+  "QC": [
+   1,
+   1,
+   "extra_folder"
+  ]
+ },
+ "pips": {},
+ "letters": {},
+ "doubles_pips": {
+  "Hearts": [
+   1,
+   4,
+   "top"
+  ],
+  "Diamonds": [
+   1,
+   4,
+   "bottom"
+  ],
+  "Clubs": [
+   14,
+   1,
+   "top"
+  ],
+  "Spades": [
+   14,
+   1,
+   "bottom"
+  ]
+ },
+ "doubles": {
+  "R": [
+   2,
+   4,
+   "top"
+  ],
+  "U": [
+   2,
+   4,
+   "bottom"
+  ],
+  "star": [
+   3,
+   2,
+   "top"
+  ],
+  "2": [
+   3,
+   2,
+   "bottom"
+  ],
+  "3": [
+   4,
+   4,
+   "top"
+  ],
+  "4": [
+   4,
+   4,
+   "bottom"
+  ],
+  "6": [
+   5,
+   2,
+   "top"
+  ],
+  "5": [
+   5,
+   2,
+   "bottom"
+  ],
+  "8": [
+   6,
+   1,
+   "top"
+  ],
+  "7": [
+   6,
+   1,
+   "bottom"
+  ],
+  "10": [
+   7,
+   2,
+   "top"
+  ],
+  "9": [
+   7,
+   2,
+   "bottom"
+  ],
+  "V": [
+   8,
+   2,
+   "top"
+  ],
+  "W": [
+   8,
+   2,
+   "bottom"
+  ],
+  "O": [
+   9,
+   3,
+   "top"
+  ],
+  "Q": [
+   9,
+   3,
+   "bottom"
+  ],
+  "J": [
+   10,
+   3,
+   "top"
+  ],
+  "K": [
+   10,
+   3,
+   "bottom"
+  ],
+  "D": [
+   11,
+   2,
+   "top"
+  ],
+  "F": [
+   11,
+   2,
+   "bottom"
+  ],
+  "A": [
+   12,
+   4,
+   "top"
+  ],
+  "B": [
+   12,
+   4,
+   "bottom"
+  ]
+ },
+ "cut": "paint",
+ "tidy": 0.02,
+ "tint": {
+  "red": [
+   176,
+   40,
+   34
+  ],
+  "navy": "as made"
+ },
+ "ink": {
+  "red": [
+   176,
+   40,
+   34
+  ],
+  "navy": [
+   24,
+   40,
+   120
+  ]
+ },
+ "tint_contrast": 0.9,
+ "back_panel": [
+  "porcelain/backs",
+  3,
+  1,
+  0.03
+ ],
+ "extra_folder": "porcelain",
+ "face_file": "porcelain/faces/flat_slab_of_plain_white_glazed_porcelain_glossy_glaze_with_v_8b3ece86-f7bc-4831-ba6b-0a3d9a3c1aff_0.png"
+}

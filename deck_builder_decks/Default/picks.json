@@ -1,0 +1,16 @@
+{
+ "about": "The default deck: Nick's traditional courts, Ace of Spades and jokers from 'Default Deck', suit symbols drawn by tools/make_default_deck.py, corners in the font (so the language can be changed), white card face, back from 'Back blanks for Midjourney/back 3 roundel and border.png'. Made by make_default_deck.py; run it again rather than editing by hand.",
+ "ink": {
+  "red": [
+   214,
+   24,
+   36
+  ],
+  "navy": [
+   0,
+   0,
+   0
+  ]
+ },
+ "licence": "CC0-1.0"
+}

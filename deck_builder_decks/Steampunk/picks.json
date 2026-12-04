@@ -1,0 +1,269 @@
+{
+ "about": "Steampunk deck. [job, frame]; job = red number on the contact sheet, frame = 1 to 4 left to right. Courts, ace and black joker are from Steampunk v2; the red joker and the four suit symbols are from the first run (Steam Punk Royals and Symbols). Everything came out brown, so suit colour is made by script: red suits are turned to red copper, black suits to dark gunmetal ('copper' and 'iron' sections; untouched picks are kept as 'X (as made)'). All twelve letters (A K Q J, W V U O D B, R F) are from the 2 Dec set in 'Steampunk v2 pips/Dec 2', so they share one weight and style; the first-set picks for W V U O D B (letters_folder: W 1/3, V 2/2, U 3/2, O 4/2, D 5/2, B 6/4) are no longer used.",
+ "cards_folder": "Steampunk v2",
+ "first_run_folder": "Steam Punk Royals and Symbols",
+ "pips_folder": "Steam Punk Royals and Symbols",
+ "letters_folder": "Steampunk v2/Steampunk v2 pips",
+ "numbers_folder": "Steampunk v2/Steampunk 2 Numbers and jokers",
+ "cards": {
+  "JC": [
+   16,
+   4
+  ],
+  "JD": [
+   17,
+   2
+  ],
+  "JH": [
+   3,
+   2
+  ],
+  "JS": [
+   18,
+   2
+  ],
+  "KC": [
+   5,
+   1
+  ],
+  "KD": [
+   6,
+   3
+  ],
+  "KH": [
+   7,
+   2
+  ],
+  "KS": [
+   8,
+   1
+  ],
+  "QC": [
+   9,
+   1
+  ],
+  "QD": [
+   10,
+   2
+  ],
+  "QH": [
+   11,
+   2
+  ],
+  "QS": [
+   12,
+   3
+  ],
+  "AS": [
+   15,
+   2
+  ],
+  "JOKER-R": [
+   16,
+   3,
+   "first_run_folder"
+  ],
+  "JOKER-B": [
+   14,
+   1
+  ]
+ },
+ "pips": {
+  "Hearts (as made)": [
+   6,
+   2
+  ],
+  "Diamonds (as made)": [
+   11,
+   4
+  ],
+  "Spades (as made)": [
+   13,
+   1
+  ],
+  "Clubs (as made)": [
+   10,
+   4
+  ]
+ },
+ "letters": {
+  "A (as made)": [
+   12,
+   2,
+   "letters_dec2_folder"
+  ],
+  "K (as made)": [
+   11,
+   2,
+   "letters_dec2_folder"
+  ],
+  "Q (as made)": [
+   10,
+   2,
+   "letters_dec2_folder"
+  ],
+  "J (as made)": [
+   9,
+   2,
+   "letters_dec2_folder"
+  ],
+  "W (as made)": [
+   4,
+   4,
+   "letters_dec2_folder"
+  ],
+  "V (as made)": [
+   3,
+   3,
+   "letters_dec2_folder"
+  ],
+  "U (as made)": [
+   2,
+   3,
+   "letters_dec2_folder"
+  ],
+  "O (as made)": [
+   5,
+   2,
+   "letters_dec2_folder"
+  ],
+  "D (as made)": [
+   7,
+   4,
+   "letters_dec2_folder"
+  ],
+  "B (as made)": [
+   8,
+   4,
+   "letters_dec2_folder"
+  ],
+  "R (as made)": [
+   1,
+   4,
+   "letters_dec2_folder"
+  ],
+  "F (as made)": [
+   6,
+   2,
+   "letters_dec2_folder"
+  ],
+  "2 (as made)": [
+   2,
+   4,
+   "numbers_folder"
+  ],
+  "3 (as made)": [
+   1,
+   1,
+   "numbers_folder"
+  ],
+  "4 (as made)": [
+   10,
+   1,
+   "numbers_folder"
+  ],
+  "5 (as made)": [
+   9,
+   1,
+   "numbers_folder"
+  ],
+  "6 (as made)": [
+   8,
+   1,
+   "numbers_folder"
+  ],
+  "7 (as made)": [
+   7,
+   1,
+   "numbers_folder"
+  ],
+  "8 (as made)": [
+   6,
+   1,
+   "numbers_folder"
+  ],
+  "9 (as made)": [
+   5,
+   1,
+   "numbers_folder"
+  ],
+  "10 (as made)": [
+   4,
+   2,
+   "numbers_folder"
+  ],
+  "star (as made)": [
+   3,
+   1,
+   "numbers_folder"
+  ]
+ },
+ "metal_keep": 0.3,
+ "copper": {
+  "pips/Hearts": "pips/Hearts (as made)",
+  "pips/Diamonds": "pips/Diamonds (as made)",
+  "letters/W red": "letters/W (as made)",
+  "letters/V red": "letters/V (as made)",
+  "letters/U red": "letters/U (as made)",
+  "letters/O red": "letters/O (as made)",
+  "letters/D red": "letters/D (as made)",
+  "letters/B red": "letters/B (as made)",
+  "letters/2 red": "letters/2 (as made)",
+  "letters/3 red": "letters/3 (as made)",
+  "letters/4 red": "letters/4 (as made)",
+  "letters/5 red": "letters/5 (as made)",
+  "letters/6 red": "letters/6 (as made)",
+  "letters/7 red": "letters/7 (as made)",
+  "letters/8 red": "letters/8 (as made)",
+  "letters/9 red": "letters/9 (as made)",
+  "letters/10 red": "letters/10 (as made)",
+  "letters/star red": "letters/star (as made)",
+  "letters/A red": "letters/A (as made)",
+  "letters/K red": "letters/K (as made)",
+  "letters/Q red": "letters/Q (as made)",
+  "letters/J red": "letters/J (as made)",
+  "letters/R red": "letters/R (as made)",
+  "letters/F red": "letters/F (as made)"
+ },
+ "iron": {
+  "pips/Spades": "pips/Spades (as made)",
+  "pips/Clubs": "pips/Clubs (as made)",
+  "letters/W navy": "letters/W (as made)",
+  "letters/V navy": "letters/V (as made)",
+  "letters/U navy": "letters/U (as made)",
+  "letters/O navy": "letters/O (as made)",
+  "letters/D navy": "letters/D (as made)",
+  "letters/B navy": "letters/B (as made)",
+  "letters/2 navy": "letters/2 (as made)",
+  "letters/3 navy": "letters/3 (as made)",
+  "letters/4 navy": "letters/4 (as made)",
+  "letters/5 navy": "letters/5 (as made)",
+  "letters/6 navy": "letters/6 (as made)",
+  "letters/7 navy": "letters/7 (as made)",
+  "letters/8 navy": "letters/8 (as made)",
+  "letters/9 navy": "letters/9 (as made)",
+  "letters/10 navy": "letters/10 (as made)",
+  "letters/star navy": "letters/star (as made)",
+  "letters/A navy": "letters/A (as made)",
+  "letters/K navy": "letters/K (as made)",
+  "letters/Q navy": "letters/Q (as made)",
+  "letters/J navy": "letters/J (as made)",
+  "letters/R navy": "letters/R (as made)",
+  "letters/F navy": "letters/F (as made)"
+ },
+ "face": [
+  "Steampunk v2/Steampunk/Face Textures",
+  1,
+  4
+ ],
+ "back": [
+  "Steampunk v2/Steampunk/Card Back",
+  4,
+  3
+ ],
+ "clear_gaps": [
+  "KH",
+  "JOKER-B"
+ ],
+ "letters_dec2_folder": "Steampunk v2/Steampunk v2 pips/Dec 2"
+}
