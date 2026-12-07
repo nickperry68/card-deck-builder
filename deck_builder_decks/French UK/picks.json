@@ -1,0 +1,18 @@
+{
+ "about": "French UK deck (English pattern): Grok courts made double-ended with a join band, Midjourney engraved aces, Grok jokers, suit symbols cut from the aces, cream paper with a thin rounded border, red acanthus back. Made by 'New French UK/French UK deck/make_builder_deck.py'; run it again rather than editing by hand. Corners are drawn in the font.",
+ "ink": {
+  "red": [
+   196,
+   28,
+   36
+  ],
+  "navy": [
+   22,
+   20,
+   20
+  ]
+ },
+ "layout": {
+  "court_pips": []
+ }
+}

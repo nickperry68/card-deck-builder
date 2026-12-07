@@ -1,0 +1,32 @@
+{
+ "format": "deck-ingredients",
+ "format_version": "0.1 (draft)",
+ "name": "French UK",
+ "files": [
+  "AC.webp",
+  "AD.webp",
+  "AH.webp",
+  "AS.webp",
+  "JC.webp",
+  "JD.webp",
+  "JH.webp",
+  "JOKER-B.webp",
+  "JOKER-R.webp",
+  "JS.webp",
+  "KC.webp",
+  "KD.webp",
+  "KH.webp",
+  "KS.webp",
+  "QC.webp",
+  "QD.webp",
+  "QH.webp",
+  "QS.webp",
+  "back.webp",
+  "face.webp",
+  "picks.json",
+  "pips/Clubs.png",
+  "pips/Diamonds.png",
+  "pips/Hearts.png",
+  "pips/Spades.png"
+ ]
+}
