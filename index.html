@@ -84,6 +84,8 @@
       <label>Letters <select id="lang"></select></label>
       <label>Font <select id="font"></select></label>
       <label>Back <select id="back"></select></label>
+      <label>Suit colours <select id="suitcol"><option value="two">Two (red and black)</option><option value="four">Four (blue diamonds, green clubs)</option></select></label>
+      <label>Corners <select id="corners"><option value="normal">Normal</option><option value="large">Large, easier to read</option></select></label>
       <label>Card size <select id="size"></select></label>
       <label>Paper <select id="paper"><option value="a4">A4</option><option value="letter">US Letter</option></select></label>
       <span style="flex:1"></span>
@@ -132,6 +134,9 @@ function makeEngine(env) {
     nl: { name: "Dutch (H V B)", J: "B", Q: "V", K: "H", joker: "JOKER" },
     ru: { name: "Russian (К Д В Т)", A: "Т", J: "В", Q: "Д", K: "К", joker: "JOKER" },   // Russian packs print the joker in Latin
   };
+  // Four-colour suits, as on many online poker tables: diamonds blue, clubs green. Used only where the corners are drawn in the font.
+  const FOUR = { Clubs: [16, 122, 48], Diamonds: [24, 88, 200] };
+  const BIG = 1.25;                  // "Large" corners: the corner letter and its little pip, this much bigger
   const labelsFor = lang => { const l = LANGS[lang] || LANGS.en; return [l.A || "A"].concat(RANKS.slice(1, 10), [l.J, l.Q, l.K, l.joker]); };
 
   // Python's round(): halves go to the even number. Needed so every piece lands on the same pixel as build_deck.py.
@@ -258,6 +263,31 @@ function makeEngine(env) {
       this.labels = o.labels || this.P.rank_labels || RANKS.concat(["JOKER"]);
       this.courts = o.courts === "letters" ? "letters" : "pictures";
       this.tiles = new Map(); this._ink = null;
+      this.four = o.suitColours === "four"; this.big = o.corners === "large" ? BIG : 1;
+    }
+    // The ink for one suit: its own colour in four-colour mode, otherwise the deck's red or black.
+    suitInk(suit, red) { return this.four && FOUR[suit] ? FOUR[suit] : this.ink(red); }
+    // The suit symbol, recoloured for four-colour mode: the suit's own ink becomes the new colour,
+    // paler parts fade towards white and darker parts (outlines) stay dark, so engraved pips keep their detail.
+    pipRel(suit, red) {
+      const rel = "pips/" + suit + ".png";
+      if (!(this.four && FOUR[suit]) || !this.has(rel)) return rel;
+      const key = rel + "#four";
+      if (!this.has(key)) {
+        const im = this.art(rel), c = env.canvas(im.width, im.height), x = ctxOf(c); x.drawImage(im, 0, 0);
+        const d = x.getImageData(0, 0, im.width, im.height), p = d.data, src = this.ink(red), to = FOUR[suit];
+        const lum = (r, g, b) => 0.299 * r + 0.587 * g + 0.114 * b, ls = lum(...src);
+        for (let i = 0; i < p.length; i += 4) {
+          if (!p[i + 3]) continue;
+          const l = lum(p[i], p[i + 1], p[i + 2]);
+          for (let k = 0; k < 3; k++) {
+            if (l <= ls) p[i + k] = ls > 0 ? Math.round(to[k] * l / ls) : to[k];
+            else { const v = Math.min(1, (255 - l) / Math.max(1, 255 - ls)); p[i + k] = Math.round(255 * (1 - v) + to[k] * v); }
+          }
+        }
+        x.putImageData(d, 0, 0); this.A[key.toLowerCase()] = c;
+      }
+      return key;
     }
     art(rel) { return this.A[rel.toLowerCase()] || null; }
     has(rel) { return !!this.A[rel.toLowerCase()]; }
@@ -305,15 +335,15 @@ function makeEngine(env) {
     // Built-in Liberation Serif stands in for any letter the chosen font lacks (e.g. Cyrillic in Libre Baskerville, Alfa Slab One, Fredoka).
     font(px) { return px + 'px "' + this.fontFamily + '", "DeckBuilderFallback", serif'; }
     // Font corner label. The tile's centre is the rig's anchor: middle of the ink, 0.35 x size above the baseline.
-    fontRank(text, red, flip) {
-      const key = "rank|" + text + "|" + red + "|" + flip;
+    fontRank(text, rgb, flip) {
+      const key = "rank|" + text + "|" + rgb.join(",") + "|" + flip + "|" + this.big;
       if (!this.tiles.has(key)) {
-        const size = this.L.index.rank.font_size * this.TH, R = pyRound(size * 2.5);
+        const size = this.L.index.rank.font_size * this.TH * this.big, R = pyRound(size * 2.5);
         const w = text === "10" ? pyRound(2 * R * WIDTH_OF_10) : 2 * R;        // the rig squeezes the 10 to 80% width
         const c = env.canvas(w, 2 * R), x = ctxOf(c);
         if (flip) { x.translate(w, 2 * R); x.rotate(Math.PI); }
         x.scale(w / (2 * R), 1);
-        x.font = this.font(pyRound(size)); x.textBaseline = "alphabetic"; x.textAlign = "left"; x.fillStyle = "rgb(" + this.ink(red).join(",") + ")";
+        x.font = this.font(pyRound(size)); x.textBaseline = "alphabetic"; x.textAlign = "left"; x.fillStyle = "rgb(" + rgb.join(",") + ")";
         const m = x.measureText(text), l = -m.actualBoundingBoxLeft, r = m.actualBoundingBoxRight;
         x.fillText(text, R - (l + r) / 2, R + 0.35 * size);
         this.tiles.set(key, c);
@@ -321,11 +351,11 @@ function makeEngine(env) {
       return this.tiles.get(key);
     }
     // One big letter for a court card with no picture: centred sideways on its ink, and up and down on the height of a capital.
-    fontBig(text, red, size) {
-      const key = "big|" + text + "|" + red + "|" + size;
+    fontBig(text, rgb, size) {
+      const key = "big|" + text + "|" + rgb.join(",") + "|" + size;
       if (!this.tiles.has(key)) {
         const R = pyRound(size), c = env.canvas(2 * R, 2 * R), x = ctxOf(c);
-        x.font = this.font(pyRound(size)); x.textBaseline = "alphabetic"; x.textAlign = "left"; x.fillStyle = "rgb(" + this.ink(red).join(",") + ")";
+        x.font = this.font(pyRound(size)); x.textBaseline = "alphabetic"; x.textAlign = "left"; x.fillStyle = "rgb(" + rgb.join(",") + ")";
         const m = x.measureText(text), l = -m.actualBoundingBoxLeft, r = m.actualBoundingBoxRight, cap = x.measureText("H").actualBoundingBoxAscent;
         x.fillText(text, R - (l + r) / 2, R + cap / 2);
         this.tiles.set(key, c);
@@ -374,8 +404,8 @@ function makeEngine(env) {
         }
         return c;
       }
-      const pip = "pips/" + suit + ".png";
-      if (!this.has(pip)) throw new Error("Missing " + pip);
+      if (!this.has("pips/" + suit + ".png")) throw new Error("Missing pips/" + suit + ".png");
+      const pip = this.pipRel(suit, red), ink = this.suitInk(suit, red);
       const sz = L.pip_size, sc = frac => frac * TW / SYM * this.pipK;
       const hidden = picture && rank <= 10;                 // a picture ace or number card hides its pips
       if (!hidden && rank === 1) stamp(this.symbol(pip, SYM, SYM, sc(sz.ace), false), px(L.pips.A[0]));
@@ -383,20 +413,30 @@ function makeEngine(env) {
         for (const p of L.pips[String(rank)]) stamp(this.symbol(pip, SYM, SYM, sc(sz.number), p[1] > L.rotate_below + 0.0005), px(p));
       if (lettersOnly) {
         const cl = L.court_letter || { centre: [0.5, 0.5], font_size: 0.3 };
-        stamp(this.fontBig(String(this.labels[rank - 1]), red, cl.font_size * TH), px(cl.centre));
+        stamp(this.fontBig(String(this.labels[rank - 1]), ink, cl.font_size * TH), px(cl.centre));
         for (const p of L.pips["2"]) stamp(this.symbol(pip, SYM, SYM, sc(sz.number), p[1] > L.rotate_below + 0.0005), px(p));
       }
-      if (rank >= 11 && !lettersOnly)
-        for (const p of L.court_pips) stamp(this.symbol(pip, SYM, SYM, sc(sz.court), p[1] > L.rotate_below), px(p));
+      if (rank >= 11 && !lettersOnly)                       // Large corners: the court pip a little smaller and further in, clear of the bigger letter
+        for (const p of L.court_pips) stamp(this.symbol(pip, SYM, SYM, sc(sz.court) * (this.big > 1 ? 0.8 : 1), p[1] > L.rotate_below), px(this.big > 1 ? [p[0] + (p[0] < 0.5 ? 0.02 : -0.02), p[1]] : p));
       const ix = L.index, label = RANKS[rank - 1], letter = "letters/" + label + " " + (red ? "red" : "navy") + ".png";
+      const B = this.big, far = q => [q[0] * (1 + (B - 1) / 2), q[1] * B];
+      if (B > 1 && picture && this.has("face.png")) {        // Large corners on a court picture: clear a patch of plain face behind each corner so the letter sits on paper
+        const tile = this.fontRank(String(this.labels[rank - 1]), ink, false), r0 = px(far(ix.rank.centre)), s0 = px(far(ix.suit.centre));
+        const m = 0.012 * TW, ink0 = tile.getContext("2d"), bw = TW * 0.05;
+        for (const k of [0, 1]) {
+          const x0 = BL + (k ? (1 - far(ix.rank.centre)[0]) * TW : far(ix.rank.centre)[0] * TW) - bw - m, y0 = k ? BL + TH - (s0[1] - BL) - TW * 0.07 : r0[1] - TW * 0.075;
+          const w = 2 * (bw + m), h = (s0[1] - r0[1]) + TW * 0.145;
+          ctx.save(); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x0, y0, w, h, 0.02 * TW) : ctx.rect(x0, y0, w, h); ctx.clip(); this.fill(ctx, "face.png"); ctx.restore();
+        }
+      }   // Large corners: letter and pip move out from the corner (less sideways, to clear the pips)
       for (const k of [0, 1]) {
-        const pos = px(mir(ix.rank.centre, k));
+        const pos = px(mir(far(ix.rank.centre), k));
         if (this.has(letter)) {
           const ph = ix.rank.picture_height !== undefined ? ix.rank.picture_height : PICTURE_HEIGHT;
-          const v = ix.rank.font_size * TH * ph * this.letK / SYM;
+          const v = ix.rank.font_size * TH * ph * this.letK * B / SYM;
           stamp(this.symbol(letter, RANKW, SYM, v, k === 1), pos);
-        } else stamp(this.fontRank(String(this.labels[rank - 1]), red, k === 1), pos);
-        stamp(this.symbol(pip, SYM, SYM, sc(sz.index), k === 1), px(mir(ix.suit.centre, k)));
+        } else stamp(this.fontRank(String(this.labels[rank - 1]), ink, k === 1), pos);
+        stamp(this.symbol(pip, SYM, SYM, sc(sz.index) * (1 + (B - 1) * 0.6), k === 1), px(mir(far(ix.suit.centre), k)));
       }
       return c;
     }
@@ -412,7 +452,7 @@ function makeEngine(env) {
         corner_radius: this.L.corner_radius !== undefined ? this.L.corner_radius : null, licence: this.P.licence || null,
         image_type: ext, naming: "rank + suit letter (AS, 2S ... 10S, JS, QS, KS; suits S H D C), JOKER-R, JOKER-B", files,
         back: s.back ? "back." + ext : null, bleed: null, print_at_home_pdf: null,
-        built: { by, on: today, layout_version: this.L.version, court_cards: this.courts, labels: this.labels, pictures: s.pictures, picture_corners: s.corners, joker_word: s.jokerPicture ? "picture" : "font", font: s.usesFont ? this.fontName : null } };
+        built: { by, on: today, layout_version: this.L.version, court_cards: this.courts, labels: this.labels, suit_colours: this.four ? "four" : "two", corners: this.big > 1 ? "large" : "normal", pictures: s.pictures, picture_corners: s.corners, joker_word: s.jokerPicture ? "picture" : "font", font: s.usesFont ? this.fontName : null } };
     }
 
     // Print-at-home sheets: 9 cards at their own pixel size (about 400 dpi), bleed on the outside edges, crop marks in the margins.
@@ -547,7 +587,7 @@ function makeEngine(env) {
     return new Promise((ok, fail) => {
       const t = document.createElement("script"); t.src = "deck_builder_decks/" + d.file;
       t.onload = () => { const got = (window.DECK_BUILDER_DECKS || []).filter(x => x.name === d.name).pop(); if (!got) return fail(new Error("no deck in " + d.file)); addBuiltin(got); got.files = {}; files = new Map([...builtin, ...userFiles]); ok(); };
-      t.onerror = () => { const e = new Error("This page was opened straight from your computer, so it can't fetch its built-in decks. Click Choose a deck folder and pick the deck_builder_decks folder beside it: all five decks will appear."); e.plain = true; fail(e); };
+      t.onerror = () => { const e = new Error("This page was opened straight from your computer, so it can't fetch its built-in decks. Click Choose a deck folder and pick the deck_builder_decks folder beside it: all the built-in decks will appear."); e.plain = true; fail(e); };
       document.head.appendChild(t);
     });
   }
@@ -578,7 +618,7 @@ function makeEngine(env) {
   const blobOf = (c, type, q) => new Promise(r => c.toBlob(r, type, q));
   const bytesOf = async (c, type, q) => new Uint8Array(await (await blobOf(c, type, q)).arrayBuffer());
   const esc = s => String(s).replace(/[&<>]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[m]));
-  function setBusy(b) { busy = b; for (const id of ["dlPack", "dlSmall", "dlPdf", "dlBleed", "size", "paper", "choose", "courts", "lang", "font", "back"]) $(id).disabled = b; if (!b) { $("lang").disabled = !langOK; $("font").disabled = !fontOK; } }
+  function setBusy(b) { busy = b; for (const id of ["dlPack", "dlSmall", "dlPdf", "dlBleed", "size", "paper", "choose", "courts", "lang", "font", "back", "suitcol", "corners"]) $(id).disabled = b; if (!b) { for (const id of ["lang", "suitcol", "corners"]) $(id).disabled = !langOK; $("font").disabled = !fontOK; } }
 
   // ---------- getting the folder ----------
   $("choose").onclick = () => $("picker").click();
@@ -684,15 +724,19 @@ function makeEngine(env) {
     langOK = new E.Deck(base).summary().corners < 52;          // the language switch works where the corners are drawn in the font
     $("lang").title = langOK ? "" : "This deck's corner letters are pictures, so they stay as they were made.";
     if (langOK && !o.picks.rank_labels) base.labels = E.labelsFor($("lang").value);
+    if (langOK) { base.suitColours = $("suitcol").value; base.corners = $("corners").value; }
+    for (const id of ["suitcol", "corners"]) $(id).title = langOK ? "" : "This deck's corners are pictures, so they stay as they were made.";
     deck = new E.Deck(base);
     const s = deck.summary();
     fontOK = s.usesFont || deck.courts === "letters";          // the font switch only matters where something is drawn in the font
     $("font").title = fontOK ? "" : "Everything on this deck that could use a font is a picture, so the font changes nothing.";
-    let h = "<b>" + esc(deck.name) + "</b> &nbsp; " + deck.size + ", " + deck.TW + " x " + deck.TH + " px, " + deck.BL + " px bleed<br>";
-    h += "Card face: <b>" + (s.face ? "yes" : "no (white card)") + "</b> &nbsp; Card back: <b>" + (s.back ? "yes" : "no") + "</b> &nbsp; Pictures: <b>" + s.pictures.length + "</b> &nbsp; Picture corners: <b>" + s.corners + " of 52</b>" + (s.corners < 52 ? " (the rest use the font)" : "") + " &nbsp; JOKER word: <b>" + (s.jokerPicture ? "picture" : "font") + "</b>";
-    if (s.usesFont && !s.missingPips.length) h += "<br>Font: <b>" + esc(deck.fontName) + "</b>, ink red " + deck.ink(true).join(", ") + " and black " + deck.ink(false).join(", ");
-    h += "<br>Court cards: <b>" + (deck.courts === "letters" ? "letters only" : "pictures") + "</b> &nbsp; Letters: <b>" + (langOK ? esc(E.LANGS[$("lang").value].name) : "pictures, as made") + "</b>";
-    h += "<br>Pip size " + (deck.pipK * 100).toFixed(1) + "%, picture corner size " + (deck.letK * 100).toFixed(1) + "% &nbsp; Layout: " + esc(o.layoutFrom);
+    const sz = deck.SZ.mm, plain = [];
+    if (!langOK) plain.push("its corners are part of the pictures, so the Letters, Suit colours and Corners switches are off");
+    else if (o.picks.rank_labels) plain.push("it sets its own corner letters");
+    if (!fontOK) plain.push("everything that could use a font is a picture, so the Font switch is off");
+    let h = "<b>" + esc(deck.name) + "</b> &nbsp; " + (deck.size === "poker" ? "Poker" : deck.size === "bridge" ? "Bridge" : esc(deck.size)) + " size, " + sz[0] + " x " + sz[1] + " mm" + (s.back ? "" : ", no back of its own");
+    if (plain.length) h += "<br>On this deck " + plain.join("; ") + ".";
+    h += "<br>Click any card to see it full size. The downloads below make exactly what you see.";
     for (const t of o.notes) h += '<br><span class="warn">' + t + "</span>";
     if (s.missingPips.length) {
       $("info").innerHTML = h + '<br><span class="warn">Missing: ' + s.missingPips.map(esc).join(", ") + ". Nothing was built.</span>";
@@ -715,9 +759,9 @@ function makeEngine(env) {
       await pause();
     }
     status(""); setBusy(false); deal();
-    $("foot").textContent = "Cards are drawn from layout.json version " + deck.L.version + " with the same maths as build_deck.py and the After Effects rig.";
+    $("foot").innerHTML = 'Free to use for anything, no credit needed: pictures CC0, code MIT-0, fonts SIL Open Font Licence. Finished national and themed decks to download, and the deck format, are on <a href="https://github.com/nickperry68/card-deck-builder" style="color:inherit">GitHub</a>.';
   }
-  for (const id of ["size", "courts", "lang", "font", "back"]) $(id).onchange = () => { if (loaded && !busy) build(); };
+  for (const id of ["size", "courts", "lang", "font", "back", "suitcol", "corners"]) $(id).onchange = () => { if (loaded && !busy) build(); };
 
   // ---------- views ----------
   function view(fan) { $("grid").style.display = fan ? "none" : "grid"; $("fanwrap").style.display = fan ? "block" : "none"; $("deal").style.display = fan ? "" : "none"; $("vAll").classList.toggle("on", !fan); $("vFan").classList.toggle("on", fan); }
